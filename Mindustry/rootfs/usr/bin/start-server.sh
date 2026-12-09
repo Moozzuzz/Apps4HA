@@ -12,12 +12,14 @@ export BASHIO_LOG_LEVEL
 
 bashio::log.info "========================================"
 bashio::log.info "Mindustry App - Starting"
+bashio::log.info "start-server.sh"
 bashio::log.info "========================================"
 
 # ============================================================================
 # Configuration
 # ============================================================================
 
+VERSION=$(bashio::config 'version')
 PORT=$(bashio::config 'port')
 SERVER_NAME=$(bashio::config 'server_name')
 MAX_PLAYERS=$(bashio::config 'max_players')
@@ -25,8 +27,6 @@ PVP=$(bashio::config 'pvp')
 STRICT=$(bashio::config 'strict')
 AUTO_RESTART=$(bashio::config 'auto_restart')
 RESTART_HOUR=$(bashio::config 'restart_hour')
-VERSION=$(bashio::config 'version')
-
 
 bashio::log.info "Configuration loaded:"
 bashio::log.info "  Version: ${VERSION}"
@@ -66,6 +66,7 @@ if [ ! -f "${API_KEY_FILE}" ]; then
     API_KEY=$(python3 -c "import secrets; print(secrets.token_urlsafe(32))")
     echo "${API_KEY}" > "${API_KEY_FILE}"
     chmod 600 "${API_KEY_FILE}"
+    bashio::log.info "API key is: ${API_KEY}"
 else
     API_KEY=$(cat "${API_KEY_FILE}")
 fi
