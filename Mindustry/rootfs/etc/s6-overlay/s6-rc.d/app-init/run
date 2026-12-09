@@ -1,6 +1,6 @@
 #!/command/execlineb -P
 # Service initialization script
-bashio::log.info "Starting ..."
+bashio::log.info "Starting app-init..."
 multisubstitute { }
 backtick -n 1 { s6-echo "Initializing app services (app-init)" }
 s6-echo $1
