@@ -1,7 +1,6 @@
-#!/command/execlineb -P
-# Service initialization script for S6 overlay
-# This runs before services are started
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+
 bashio::log.info "Starting init-addon..."
 
-multisubstitute { }
-s6-echo "Initializing Mindustry Server addon services (init-addon)"
+echo "Initializing Mindustry Server addon services (init-addon)"
